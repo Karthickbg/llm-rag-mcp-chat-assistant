@@ -91,6 +91,12 @@ The project includes a Model Context Protocol (MCP) server that exposes the `loo
 
 The MCP client starts `mcp_servers/order_server.py` as a local subprocess using stdio, so you do not need to launch a separate MCP server. The tool looks up an order by both `tenant_id` and `order_number` in the `orders` table in `knowledge.db`. The backend supplies the active tenant ID to the tool, rather than relying on a tenant value from the model. The database initializer creates the table and inserts its sample order records.
 
+To run MCP Client
+
+```powershell
+uv run mcp dev mcp_servers/order_server.py
+```
+
 To check that the MCP client can start the server and discover its tools, run this from the repository root:
 
 ```powershell
