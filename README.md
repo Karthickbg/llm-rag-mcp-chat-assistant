@@ -1,8 +1,8 @@
 # RAG Chat Assistant
 
-A tenant-scoped retrieval-augmented generation (RAG) service with a FastAPI backend and a React chat client. Upload a knowledge base, process it into searchable chunks, and ask questions answered from the retrieved content.
+A tenant-scoped retrieval-augmented generation (RAG) & Model Context Protocol (MCP) services with a FastAPI/MCP backend and a React chat client. Upload a knowledge base, process it into searchable chunks, and ask questions answered from the retrieved content.
 
-![RAG chat client showing grounded answers and source citations](./Screenshot%202026-12-06%20215839.png)
+![RAG chat client showing grounded answers and source citations](./Screenshot-demo.png)
 
 ## Project layout
 
