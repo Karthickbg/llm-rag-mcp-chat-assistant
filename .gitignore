@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Dependency folders
+node_modules/
+
+# Local databases and vector stores
+chroma_db/
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend build and tooling output
+dist/
+.vite/
+coverage/

@@ -1,0 +1,37 @@
+
+[
+  {
+    "id": "eval-001",
+    "tenant_id": "demo-tenant",
+    "question": "How long does a refund take?",
+    "expected_source_ids": [
+      "demo-tenant:refund-policy-001:0",
+      "demo-tenant:faq-001:0"
+    ]
+  },
+  {
+    "id": "eval-002",
+    "tenant_id": "demo-tenant",
+    "question": "When will I receive my money after requesting a refund?",
+    "expected_source_ids": [
+      "demo-tenant:refund-policy-001:0",
+      "demo-tenant:faq-001:0"
+    ]
+  },
+  {
+    "id": "eval-003",
+    "tenant_id": "demo-tenant",
+    "question": "Can I request a refund after 10 days?",
+    "expected_source_ids": [
+      "demo-tenant:refund-policy-001:0"
+    ]
+  },
+  {
+    "id": "eval-004",
+    "tenant_id": "demo-tenant",
+    "question": "How long does it take to ship an order?",
+    "expected_source_ids": [
+      "demo-tenant:shipping-001:0"
+    ]
+  }
+]

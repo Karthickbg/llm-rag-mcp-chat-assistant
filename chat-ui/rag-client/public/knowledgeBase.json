@@ -1,0 +1,146 @@
+
+{
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "external_id": "refund-policy-001",
+      "type": "policy",
+      "title": "Refund Policy",
+      "content": "Customers can request a refund within 7 days of purchase. Refunds are processed within 5 business days.",
+      "category": "Payments",
+      "tags": ["refund", "payment", "returns"],
+      "language": "en",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "external_id": "faq-001",
+      "type": "faq",
+      "title": "How long does a refund take?",
+      "content": "Question: How long does a refund take?\nAnswer: Refunds are processed within 5 business days.",
+      "category": "Payments",
+      "tags": ["refund", "processing-time"],
+      "language": "en",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "external_id": "shipping-001",
+      "type": "article",
+      "title": "Shipping Information",
+      "content": "Orders are generally shipped within 2 business days.",
+      "category": "Shipping",
+      "tags": ["shipping", "delivery"],
+      "language": "en",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "external_id": "refund-request-001",
+      "type": "faq",
+      "title": "How do I request a refund?",
+      "content": "Question: How do I request a refund?\nAnswer: Open the Orders page, select the order, and choose Request Refund. Submit the request within 7 days of purchase. You will receive a confirmation email once the request is received.",
+      "category": "Payments",
+      "tags": ["refund", "how-to", "orders"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "refund-method-001",
+      "type": "faq",
+      "title": "Where is my refund sent?",
+      "content": "Question: Where is my refund sent?\nAnswer: Refunds are returned to the original payment method used for the purchase.",
+      "category": "Payments",
+      "tags": ["refund", "payment-method"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "payment-methods-001",
+      "type": "article",
+      "title": "Accepted Payment Methods",
+      "content": "We accept credit cards, debit cards, UPI, and net banking. Payment is collected at checkout, and an order is confirmed only after the payment succeeds.",
+      "category": "Payments",
+      "tags": ["payment", "checkout", "upi", "cards"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "payment-failed-001",
+      "type": "faq",
+      "title": "What if my payment fails but money was deducted?",
+      "content": "Question: What if my payment fails but money was deducted?\nAnswer: The deducted amount is usually reversed automatically by your bank. If it is not reversed, contact support with your transaction ID.",
+      "category": "Payments",
+      "tags": ["payment", "failed-payment", "troubleshooting"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "order-tracking-001",
+      "type": "faq",
+      "title": "How can I track my order?",
+      "content": "Question: How can I track my order?\nAnswer: Once your order ships, you receive an email with a tracking link. You can also view the status on the Orders page under your account.",
+      "category": "Shipping",
+      "tags": ["tracking", "order-status", "delivery"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "delivery-time-001",
+      "type": "article",
+      "title": "Delivery Time",
+      "content": "After dispatch, standard delivery typically takes 3 to 7 business days depending on your location. Delivery estimates are shown at checkout.",
+      "category": "Shipping",
+      "tags": ["delivery", "estimated-time"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "address-change-001",
+      "type": "faq",
+      "title": "Can I change my shipping address after ordering?",
+      "content": "Question: Can I change my shipping address after ordering?\nAnswer: The address can be changed only before the order is shipped. Contact support as soon as possible with your order number and the new address.",
+      "category": "Shipping",
+      "tags": ["address", "order-change"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "cancellation-001",
+      "type": "policy",
+      "title": "Order Cancellation Policy",
+      "content": "Orders can be cancelled before they are shipped. Once an order has shipped, cancellation is not possible, but you may request a refund within the refund window.",
+      "category": "Orders",
+      "tags": ["cancellation", "orders"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "damaged-item-001",
+      "type": "faq",
+      "title": "What should I do if I receive a damaged or wrong item?",
+      "content": "Question: What should I do if I receive a damaged or wrong item?\nAnswer: Contact support within 48 hours of delivery with your order number and clear photos of the item and packaging. We will arrange a replacement or refund.",
+      "category": "Orders",
+      "tags": ["damaged", "wrong-item", "replacement"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "password-reset-001",
+      "type": "faq",
+      "title": "How do I reset my password?",
+      "content": "Question: How do I reset my password?\nAnswer: On the login page, select Forgot Password and enter your registered email. A reset link will be sent to you and stays valid for a limited time.",
+      "category": "Account",
+      "tags": ["password", "login", "account"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "external_id": "contact-support-001",
+      "type": "article",
+      "title": "Contacting Customer Support",
+      "content": "You can reach customer support through the Help section in your account or by email. Include your order number and a short description of the issue so we can resolve it faster.",
+      "category": "Support",
+      "tags": ["support", "contact", "help"],
+      "language": "en",
+      "updated_at": "2026-12-06T10:00:00Z"
+    }
+  ]
+}
