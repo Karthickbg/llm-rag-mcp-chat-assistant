@@ -7,5 +7,6 @@ requires-python = ">=3.11"
 dependencies = [
     "chromadb>=1.5.9",
     "fastapi[standard]>=0.165.2",
+    "mcp[cli]>=2.3.0",
     "ollama>=0.6.5",
 ]

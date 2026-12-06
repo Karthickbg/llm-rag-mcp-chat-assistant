@@ -3,6 +3,25 @@ import sqlite3
 
 DATABASE_NAME = "knowledge.db"
 
+orders = [
+    (
+        "demo-tenant",
+        "12345",
+        "John Doe",
+        "Wireless Headphones",
+        "2023-09-15",
+        "Shipped"
+    ),
+    (
+        "demo-tenant",
+        "67890",
+        "Jane Smith",
+        "Smartwatch",
+        "2023-09-20",
+        "Processing"
+    )
+]
+
 
 def get_connection():
     connection = sqlite3.connect(DATABASE_NAME)
@@ -65,6 +84,30 @@ def initialize_database():
             id
         );
     """)
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS orders (
+            tenant_id TEXT NOT NULL,
+            order_number TEXT NOT NULL,
+            customer_name TEXT NOT NULL,
+            product TEXT NOT NULL,
+            purchase_date TEXT NOT NULL,
+            status TEXT NOT NULL,
+
+            PRIMARY KEY (tenant_id, order_number)
+        )
+    """)
+
+    connection.executemany("""
+        INSERT OR IGNORE INTO orders (
+            tenant_id,
+            order_number,
+            customer_name,
+            product,
+            purchase_date,
+            status
+        ) VALUES (?, ?, ?, ?, ?, ?)
+    """, orders)
 
     connection.commit()
     connection.close()

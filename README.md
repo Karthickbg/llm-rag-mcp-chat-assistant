@@ -8,6 +8,7 @@ A tenant-scoped retrieval-augmented generation (RAG) service with a FastAPI back
 
 - `main.py` — FastAPI application and knowledge/chat endpoints.
 - `services/` — SQLite persistence, document chunking, Ollama embeddings, and ChromaDB vector search.
+- `services/mcp_client.py` and `mcp_servers/order_server.py` — MCP client and local order lookup tool.
 - `helpers/` — chat history question-rewriting helper.
 - `chat-ui/rag-client/` — React, TypeScript, and Vite frontend.
 - `chat-ui/rag-client/public/knowledgeBase.json` — bundled sample knowledge base.
@@ -27,6 +28,8 @@ ollama pull qwen3.5:4b
 
 The embedding model is used when processing/searching knowledge. The chat model generates grounded answers.
 
+These are defaults, not requirements. Choose Ollama models that suit your machine's available memory and performance needs; smaller models generally require fewer resources. If you change models, update the model names in `main.py`, `helpers/chatHelper.py`, and `services/embeddings.py` as applicable. When changing the embedding model, reprocess your knowledge base; if its embedding dimensions differ, rebuild the ChromaDB index as well.
+
 ## Run locally
 
 From the repository root, install Python dependencies and start the API:
@@ -42,7 +45,7 @@ In another terminal, install frontend dependencies and start Vite:
 
 ```powershell
 cd chat-ui/rag-client
-npm ci
+npm i
 npm run dev
 ```
 
@@ -70,7 +73,7 @@ The sample JSON can also be viewed or downloaded from the sidebar. A knowledge f
 }
 ```
 
-Supported `type` values are `faq`, `policy`, and `article`. `external_id`, `title`, `content`, and a parseable `updated_at` are required by the API. A top-level upload object contains `schema_version`, `tenant_id`, and a non-empty `documents` array; the UI adds the selected tenant ID during upload.
+`type` values can be `faq`, `policy`, `article` or relevant values. `external_id`, `title`, `content`, and a parseable `updated_at` are required by the API. A top-level upload object contains `schema_version`, `tenant_id`, and a non-empty `documents` array; the UI adds the selected tenant ID during upload.
 
 ## API overview
 
@@ -82,9 +85,23 @@ Supported `type` values are `faq`, `policy`, and `article`. `external_id`, `titl
 - `POST /knowledge/search/{tenant_id}` — search indexed chunks (`question`, optional `limit` from 1 to 10).
 - `POST /chat` — chat using `{ "tenant_id": "...", "message": "...", "conversation_id": null }`; reuse the returned `conversation_id` to continue a conversation.
 
+## Order lookup MCP server
+
+The project includes a Model Context Protocol (MCP) server that exposes the `lookup_order` tool. During chat, the backend makes this tool available to the model for live order questions. If an order number is missing, the assistant should ask for it; it must not make up order details. Policy and general support questions are answered from the RAG knowledge base instead.
+
+The MCP client starts `mcp_servers/order_server.py` as a local subprocess using stdio, so you do not need to launch a separate MCP server. The tool looks up an order by both `tenant_id` and `order_number` in the `orders` table in `knowledge.db`. The backend supplies the active tenant ID to the tool, rather than relying on a tenant value from the model. The database initializer creates the table and inserts its sample order records.
+
+To check that the MCP client can start the server and discover its tools, run this from the repository root:
+
+```powershell
+uv run python tests/test_mcp_connection.py
+```
+
+The connection test prints the available tool definitions. Actual order lookup can also be exercised through `POST /chat`, with an order number in the user's message.
+
 ## Storage and evaluation
 
-The backend creates `knowledge.db` for source documents, chunks, and conversation messages, and `chroma_db/` for the persistent vector index. These are local runtime data, not source files. Run the server from the repository root so these relative storage paths resolve consistently.
+The backend creates `knowledge.db` for source documents, chunks, conversation messages, and orders, and `chroma_db/` for the persistent vector index. These are local runtime data, not source files. Run the server from the repository root so these relative storage paths resolve consistently.
 
 Run the retrieval evaluation from the repository root:
 
